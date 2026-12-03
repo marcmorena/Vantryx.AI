@@ -8,22 +8,6 @@
 
 </div>
 
----
-
-## Table of contents
-
-- [Description](#-description)
-- [Architecture](#-architecture)
-- [Tech Stack](#-tech-stack)
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [Project structure](#-project-structure)
-- [Getting started](#-getting-started)
-- [Environment variables](#%EF%B8%8F-environment-variables)
-- [API endpoints](#-api-endpoints)
-- [Design decisions](#-design-decisions)
-- [Roadmap](#-roadmap)
-- [Author](#-author)
 
 ---
 
@@ -55,15 +39,15 @@ flowchart TB
         C --> S --> R
     end
 
-    subgraph cross["🔒 Cross-cutting concerns"]
+    subgraph cross[" Cross-cutting concerns"]
         SEC["Spring Security + JWT filter"]
         EXC["GlobalExceptionHandler"]
         MAP["MapStruct mappers"]
         SCH["@Scheduled cron tasks"]
     end
 
-    DB[("🗄️ <b>PostgreSQL 16</b><br/>Docker volume")]
-    LLM[("🦙 <b>Ollama · phi-3</b><br/>Local LLM runtime")]
+    DB[(" <b>PostgreSQL 16</b><br/>Docker volume")]
+    LLM[(" <b>Ollama · phi-3</b><br/>Local LLM runtime")]
 
     A ==>|"HTTPS · JSON · Bearer JWT"| C
     R ==>|"JDBC"| DB
@@ -147,42 +131,42 @@ A typical authenticated request flows through the system as follows:
 
 ## Features
 
-### 📊 Executive dashboard
+###  Executive dashboard
 - Real-time inventory valuation aggregated across all SKUs
 - Critical-stock panel with one-click restocking action
 - Category cards with contextual navigation to filtered inventory views
 
-### 📦 Inventory management
+###  Inventory management
 - Full CRUD for products with category, supplier, prices, minimum stock and lead time
 - Combined filters (free-text search + category) synchronised across views via `BehaviorSubject`
 - Stock-adjustment modal with predefined reasons (sale, supplier entry, return, loss, manual adjustment)
 
-### 🏭 Suppliers
+###  Suppliers
 - Complete CRUD with contact information, address and email
 - Safe deletion guarded against referential-integrity violations (cannot delete if products are linked)
 
-### 🛒 Purchase orders (procurement)
+###  Purchase orders (procurement)
 - State machine: `DRAFT` → `ORDERED` → `RECEIVED`
 - **Automatic suggestions** for products below their minimum threshold
 - Reception flow updates stock and emits a kardex movement in a single transaction
 - Manual creation modal with dynamic total calculation
 
-### 💰 Sales
+###  Sales
 - Sale registration with automatic stock deduction inside a `@Transactional` boundary
 - **Stock-prediction engine** computing days-until-stockout from sales velocity (linear regression over recent history)
 - Full sales history with timestamp and user attribution
 
-### 📋 Stock movements (kardex)
+###  Stock movements (kardex)
 - Immutable audit trail of every stock modification
 - Aggregated statistics: average velocity, days until depletion, most frequent movement type
 - Per-user and per-reason traceability
 
-### 📊 Reports
+###  Reports
 - `.xlsx` report generation via Apache POI listing critical-stock products
 - **Automatic email delivery** to the user in the same request
 - Cron-scheduled task (`@Scheduled`) for recurring reports without manual trigger
 
-### 🤖 AI Assistant (slide-over panel)
+###  AI Assistant (slide-over panel)
 - Accessible from any view via a floating button in the header
 - Prescriptive analysis of any product in natural language
 - Per-session history of past consultations
@@ -509,7 +493,6 @@ Technical improvements that would take the project to the next level:
 
 <div align="center">
 
-**Vantryx AI** — Built with ☕, Angular and a LLM running on localhost
 
 ⭐ *If you found this project useful or interesting, consider giving it a star on GitHub*
 
